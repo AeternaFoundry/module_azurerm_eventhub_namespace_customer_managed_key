@@ -7,6 +7,11 @@ Required:
 Optional:
     - infrastructure_encryption_enabled
     - user_assigned_identity_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -14,6 +19,12 @@ EOT
     key_vault_key_ids                 = set(string)
     infrastructure_encryption_enabled = optional(bool)
     user_assigned_identity_id         = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }

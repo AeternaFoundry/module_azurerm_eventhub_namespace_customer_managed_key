@@ -5,5 +5,15 @@ resource "azurerm_eventhub_namespace_customer_managed_key" "eventhub_namespace_c
   key_vault_key_ids                 = each.value.key_vault_key_ids
   infrastructure_encryption_enabled = each.value.infrastructure_encryption_enabled
   user_assigned_identity_id         = each.value.user_assigned_identity_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
